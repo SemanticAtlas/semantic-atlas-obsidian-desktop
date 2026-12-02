@@ -1,0 +1,30 @@
+{
+	"name": "semantic-atlas-desktop",
+	"version": "0.1.0",
+	"private": true,
+	"type": "module",
+	"license": "MIT",
+	"scripts": {
+		"build": "tsc --noEmit && node esbuild.config.mjs",
+		"typecheck": "tsc --noEmit",
+		"lint": "eslint .",
+		"test": "vitest run"
+	},
+	"dependencies": {
+		"@semanticatlas/core": "github:SemanticAtlas/semantic-atlas-core#core-dist-v0.21.0"
+	},
+	"devDependencies": {
+		"@eslint/js": "9.39.5",
+		"@types/node": "22.20.7",
+		"esbuild": "0.28.2",
+		"eslint": "9.39.5",
+		"eslint-plugin-obsidianmd": "0.6.0",
+		"globals": "17.14.0",
+		"jiti": "2.7.0",
+		"obsidian": "1.14.4",
+		"typescript": "6.0.3",
+		"typescript-eslint": "8.74.0",
+		"vitest": "5.1.2"
+	},
+	"engines": { "node": ">=22.12" }
+}
