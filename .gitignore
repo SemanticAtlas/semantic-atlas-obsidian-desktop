@@ -1,0 +1,22 @@
+# Gitallow: version only the files that belong to this repository.
+*
+!*/
+!/.gitignore
+!/README.md
+!/CHANGELOG.md
+!/LICENSE
+!/manifest.json
+!/versions.json
+!/package.json
+!/package-lock.json
+!/tsconfig.json
+!/vitest.config.ts
+!/eslint.config.mts
+!/esbuild.config.mjs
+!/justfile
+!/llms.txt
+!/llms-full.txt
+!/src/**
+!/tests/**
+!/scripts/**
+!/.github/**
