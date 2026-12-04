@@ -8,7 +8,11 @@
 		"build": "tsc --noEmit && node esbuild.config.mjs",
 		"typecheck": "tsc --noEmit",
 		"lint": "eslint .",
-		"test": "vitest run"
+		"test": "vitest run",
+		"test:community": "node --test scripts/check-community.test.mjs",
+		"check:community": "node scripts/check-community.mjs",
+		"check:reproducible": "node scripts/check-reproducible.mjs",
+		"docs:llms": "node scripts/build-llms.mjs"
 	},
 	"dependencies": {
 		"@semanticatlas/core": "github:SemanticAtlas/semantic-atlas-core#core-dist-v0.21.0"
@@ -26,5 +30,7 @@
 		"typescript-eslint": "8.74.0",
 		"vitest": "5.1.2"
 	},
-	"engines": { "node": ">=22.12" }
+	"engines": {
+		"node": ">=22.12"
+	}
 }

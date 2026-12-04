@@ -1,0 +1,6 @@
+# Semantic Atlas Desktop
+
+Optional desktop-only companion of Semantic Atlas: the experimental Clipstral embedding backend.
+
+- [README](README.md)
+- [Changelog](CHANGELOG.md)

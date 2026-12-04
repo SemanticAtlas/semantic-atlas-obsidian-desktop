@@ -32,8 +32,8 @@ jobs:
             - run: npm run build
             - name: Check desktop manifest
               run: node -e "const m = require('./manifest.json'); if (m.isDesktopOnly !== true || require('./versions.json')[m.version] !== m.minAppVersion) process.exit(1)"
-            - name: Check reproducible build
-              run: |
-                  sha256sum main.js > /tmp/desktop-build.sha256
-                  npm run build
-                  sha256sum --check /tmp/desktop-build.sha256
+            - run: npm run test:community
+            - run: npm run check:community
+            - run: npm run check:reproducible
+            - name: llms.txt is up to date
+              run: npm run docs:llms && git diff --exit-code -- llms.txt llms-full.txt

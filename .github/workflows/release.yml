@@ -1,0 +1,60 @@
+name: Release
+
+on:
+    push:
+        tags:
+            - '*'
+
+jobs:
+    release:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+            id-token: write
+            attestations: write
+        steps:
+            - uses: actions/checkout@v7
+            - uses: actions/setup-node@v7
+              with:
+                  node-version: 24
+                  cache: npm
+            # Core is a git dependency recorded as git+ssh in the lockfile; CI has no SSH key.
+            - run: git config --global url."https://github.com/".insteadOf ssh://git@github.com/
+            - run: npm ci
+            - run: npm run lint
+            - run: npm test
+            - run: npm run build
+            - run: npm run test:community
+            - run: npm run check:community
+            - run: npm run check:reproducible
+            - name: Obsidian community scanner rules
+              uses: obsidianmd/obsidian-workflows@v1
+              with:
+                  build: false
+                  scanner-lint: true
+                  strict: true
+
+            - name: Tag matches manifest version
+              run: |
+                  tag="${GITHUB_REF#refs/tags/}"
+                  version="$(node -p "require('./manifest.json').version")"
+                  test "$tag" = "$version" || { echo "Tag $tag differs from manifest version $version"; exit 1; }
+
+            - name: Release notes from the changelog
+              run: |
+                  tag="${GITHUB_REF#refs/tags/}"
+                  awk -v v="$tag" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on' CHANGELOG.md > release-notes.md
+                  test -s release-notes.md || { echo "No section for $tag in CHANGELOG.md"; exit 1; }
+
+            - name: Attest build provenance
+              uses: actions/attest@v4
+              with:
+                  subject-path: main.js
+
+            - name: Create draft release
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: |
+                  tag="${GITHUB_REF#refs/tags/}"
+                  # A draft: the maintainer reviews it, then publishes it (as a pre-release for a preview).
+                  gh release create "$tag" --title="$tag" --draft --notes-file release-notes.md main.js manifest.json
